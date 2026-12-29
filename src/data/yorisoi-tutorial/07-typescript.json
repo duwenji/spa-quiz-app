@@ -1,0 +1,136 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "question": "TypeScript の型は、プログラムを実行するときにどうなりますか？",
+      "options": [
+        { "id": "A", "text": "消えるので、外から来たデータは実行時に確かめる必要がある" },
+        { "id": "B", "text": "消えるが、`await` を使えば実行時にも確かめられる" },
+        { "id": "C", "text": "残っていて、型と違うデータは自動で変換される" },
+        { "id": "D", "text": "残っていて、型と違うデータが来ると自動で例外になる" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "型はコンパイルのときだけの確認です。HTTP の要求の本文などは型どおりとは限らないので、`unknown` で受け取って確かめます。"
+    },
+    {
+      "id": 2,
+      "question": "外から来た本文の型を、`any` ではなく `unknown` にするのはなぜですか？",
+      "options": [
+        { "id": "A", "text": "`unknown` のほうが、JSON を速く読み込めるから" },
+        { "id": "B", "text": "`unknown` にすると、実行時に形が自動で確かめられるから" },
+        { "id": "C", "text": "確かめずに項目を読もうとすると、コンパイルエラーになるから" },
+        { "id": "D", "text": "`any` は、文字列と数値しか受け取れないから" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "`any` は型の確認を全部外します。`unknown` は、`typeof` などで確かめるまで使えないので、確認を型が強制してくれます。"
+    },
+    {
+      "id": 3,
+      "question": "`const user = find(id) ?? fail('not found')` のあと、`user` の型から `undefined` が消えるのは、`fail` の戻り値の型が何だからですか？",
+      "options": [
+        { "id": "A", "text": "`void`" },
+        { "id": "B", "text": "`never`" },
+        { "id": "C", "text": "`unknown`" },
+        { "id": "D", "text": "`null`" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "`never` は「決して普通に戻らない」という型です。左が `undefined` なら `fail` が例外を投げるので、先に進むのは左に値があるときだけです。Kotlin の `Nothing` に当たります。"
+    },
+    {
+      "id": 4,
+      "question": "`tsx` で動いたプログラムについて、正しいのはどれですか？",
+      "options": [
+        { "id": "A", "text": "`tsx` は実行の前に型を確かめるので、型の誤りはない" },
+        { "id": "B", "text": "`tsx` は型の誤りを、実行時の例外に変えて知らせる" },
+        { "id": "C", "text": "動いたなら型も正しいので、`tsc` は配布のときだけ使う" },
+        { "id": "D", "text": "型の誤りが残っているかもしれないので、`tsc` でも確かめる" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "`tsx` や Vite、esbuild は、型を消して JavaScript にするだけです。型の確認は `tsc` の仕事です。"
+    },
+    {
+      "id": 5,
+      "question": "1 つのリポジトリに複数のパッケージを置く「モノレポ」の利点はどれですか？",
+      "options": [
+        { "id": "A", "text": "共通の部品を変えても、使う側のコードには影響が出なくなる" },
+        { "id": "B", "text": "共通の部品を変えたとき、使う側が壊れないかをすぐ確かめられる" },
+        { "id": "C", "text": "リポジトリの大きさが、分けたときより必ず小さくなる" },
+        { "id": "D", "text": "パッケージごとに、別の言語と別の持ち主を選ばせられる" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "持ち主・言語・リリースの時期が同じものは、まとめると変更の影響がすぐ分かり、公開の手間もありません。それらが違うなら、リポジトリを分けて版を付けて公開します。"
+    },
+    {
+      "id": 6,
+      "question": "npm workspaces に新しいパッケージを足しました。次に何をしますか？",
+      "options": [
+        { "id": "A", "text": "それぞれのパッケージのフォルダで、`npm install` を実行する" },
+        { "id": "B", "text": "新しいパッケージのフォルダに移り、`npm init` をやり直す" },
+        { "id": "C", "text": "いちばん上のフォルダで `npm install` を実行する" },
+        { "id": "D", "text": "何もしない。次の実行のときに自動でつながる" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "いちばん上で実行すると、パッケージどうしのリンクが作られ、`package-lock.json` も更新されます。各フォルダで実行すると、別の `node_modules` ができて混乱します。"
+    },
+    {
+      "id": 7,
+      "question": "`tsc -b` が 2 回目から速くなるのはなぜですか？",
+      "options": [
+        { "id": "A", "text": "前回の結果を覚えていて、変わっていないパッケージを飛ばすから" },
+        { "id": "B", "text": "2 回目からは型の確認を省き、文法だけを見るから" },
+        { "id": "C", "text": "2 回目からは、`node_modules` を消してから動くから" },
+        { "id": "D", "text": "1 回目に、すべての型を JavaScript に書き出すから" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "結果は `tsbuildinfo` に残ります。変わったパッケージと、それを使うパッケージだけを確かめ直します。"
+    },
+    {
+      "id": 8,
+      "question": "OpenAPI から生成した TypeScript の型に誤りを見つけました。どう直しますか？",
+      "options": [
+        { "id": "A", "text": "使う側のコードで、`any` に変換して避ける" },
+        { "id": "B", "text": "生成された型のファイルを、手で直接書き換える" },
+        { "id": "C", "text": "サーバーのコードを直して、型はそのままにする" },
+        { "id": "D", "text": "OpenAPI の文書を直して、型を作り直す" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "生成した型を手で直すと、次に作り直したときに消えます。元の OpenAPI を直して作り直します。契約書と食い違うなら、契約書に合わせます。"
+    },
+    {
+      "id": 9,
+      "question": "エラーコードと HTTP ステータスの対応表を `Record<ProblemCode, number>` にすると、どんな良いことがありますか？",
+      "options": [
+        { "id": "A", "text": "契約に新しいコードが足されたとき、書き忘れがコンパイルエラーになる" },
+        { "id": "B", "text": "契約に新しいコードが足されたとき、既定のステータスが自動で入る" },
+        { "id": "C", "text": "コードの名前を変えても、表を直さずに済む" },
+        { "id": "D", "text": "表にないコードが来たとき、実行時に自動で 500 になる" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "`Record` はすべてのキーを求めます。一部だけでよいところは `Partial<Record<…>>` にして使い分けます。"
+    },
+    {
+      "id": 10,
+      "question": "A さんが古い画面のまま変更を送り、`If-Match` の版がサーバーの今の版と違いました。サーバーの正しい応答はどれですか？",
+      "options": [
+        { "id": "A", "text": "`401 Unauthorized` を返し、ログインし直させる" },
+        { "id": "B", "text": "`200 OK` を返し、A さんの変更で上書きする" },
+        { "id": "C", "text": "`304 Not Modified` を返し、何もしない" },
+        { "id": "D", "text": "`412 Precondition Failed` で断る" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "`ETag` で版を渡し、変更のときに `If-Match` で返してもらいます。版が違えば、ほかの人が先に変えたということなので断り、読み込み直してもらいます。"
+    },
+    {
+      "id": 11,
+      "question": "DynamoDB の条件つき書き込みに深く頼る API を、メモリの代役ではなく DynamoDB Local でテストするのはなぜですか？",
+      "options": [
+        { "id": "A", "text": "DynamoDB Local のほうが、メモリの代役より速く動くから" },
+        { "id": "B", "text": "メモリの代役は、TypeScript では作れないから" },
+        { "id": "C", "text": "条件つき書き込みなどを、代役で正しく真似るのが難しいから" },
+        { "id": "D", "text": "DynamoDB Local なら、本番のデータをそのまま使えるから" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "真似方を間違えると、テストは通るのに本番で動かないことになります。頼み方だけを確かめればよいところには、SDK の代役（aws-sdk-client-mock）が向いています。"
+    }
+  ]
+}
