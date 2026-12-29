@@ -1,0 +1,148 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "question": "`git ls-files --eol` が `i/lf w/crlf` と表示しました。どういう意味ですか？",
+      "options": [
+        { "id": "A", "text": "Linux では LF、Windows では CRLF に変える予定" },
+        { "id": "B", "text": "リポジトリの中は LF、作業フォルダは CRLF" },
+        { "id": "C", "text": "コミットする前は LF、GitHub に push したあとは CRLF" },
+        { "id": "D", "text": "リポジトリの中は CRLF、作業フォルダは LF" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "`i/` は index（リポジトリに入る側）、`w/` は作業フォルダです。`core.autocrlf=true` の Windows でよく見られます。"
+    },
+    {
+      "id": 2,
+      "question": "署名やハッシュで比べるファイルの改行を、だれの環境でも LF にそろえるにはどうしますか？",
+      "options": [
+        { "id": "A", "text": "リポジトリの `.gitattributes` で決める" },
+        { "id": "B", "text": "`.gitignore` に改行の種類を書く" },
+        { "id": "C", "text": "コミットの前に、毎回手で直す" },
+        { "id": "D", "text": "各自に `core.autocrlf` の設定を頼む" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "`core.autocrlf` はパソコンごとの設定で、人によって違います。改行が 1 か所変わるだけでハッシュも署名も合わなくなるので、リポジトリの側で決めます。取り出し済みのファイルは、取り出し直して初めて反映されます。"
+    },
+    {
+      "id": 3,
+      "question": "秘密の鍵を、誤って公開リポジトリにコミットして push しました。最初にすべきことはどれですか？",
+      "options": [
+        { "id": "A", "text": "`.gitignore` に鍵のファイル名を足して終わりにする" },
+        { "id": "B", "text": "鍵のファイルを消すコミットを push して終わりにする" },
+        { "id": "C", "text": "リポジトリの名前を変え、古い URL を使えなくする" },
+        { "id": "D", "text": "その鍵を無効にして、新しい鍵に作り替える" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "消すコミットをしても、鍵は履歴に残ります。すでに読まれているかもしれないので、まず鍵そのものを使えなくします。"
+    },
+    {
+      "id": 4,
+      "question": "merge commit でマージしているリポジトリで、`main` に入ったプルリクエストの単位で履歴を読むにはどうしますか？",
+      "options": [
+        { "id": "A", "text": "`git log --reverse`" },
+        { "id": "B", "text": "`git log --no-merges`" },
+        { "id": "C", "text": "`git log --first-parent`" },
+        { "id": "D", "text": "`git log --all`" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "マージ・コミットの 1 つ目の親は、マージ前の `main` です。1 つ目の親だけをたどると、プルリクエストごとのマージが並びます。"
+    },
+    {
+      "id": 5,
+      "question": "アプリの CI が、`Could not find …:kit-channel:2.16.0` で落ちました。最初に確かめることはどれですか？",
+      "options": [
+        { "id": "A", "text": "CI のランナーの、ディスクの空きが足りるか" },
+        { "id": "B", "text": "`main` ブランチの名前が、変わっていないか" },
+        { "id": "C", "text": "アプリのコードに、文法の誤りがないか" },
+        { "id": "D", "text": "その版が公開済みで、CI がそのパッケージを読めるか" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "部品の版がまだ公開されていないときも、読む権限がないときも、同じ「見つからない」になります。共有の部品は、使う側より先に公開します。"
+    },
+    {
+      "id": 6,
+      "question": "GitHub Actions の `pull_request` で動く CI は、既定でどのコードを試しますか？",
+      "options": [
+        { "id": "A", "text": "プルリクエストのブランチの先だけ" },
+        { "id": "B", "text": "プルリクエストを `main` にマージした姿" },
+        { "id": "C", "text": "プルリクエストの最初のコミットだけ" },
+        { "id": "D", "text": "`main` ブランチの先だけ" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "（マージ先が `main` の場合）`refs/pull/<番号>/merge` を試します。そのため、ブランチを変えていなくても、`main` の側の変更で結果が変わることがあります。"
+    },
+    {
+      "id": 7,
+      "question": "CI でテストが落ちたとき、`if: failure()` でテストの報告を成果物に残すのはなぜですか？",
+      "options": [
+        { "id": "A", "text": "ランナーは終わると消え、報告が読めなくなるから" },
+        { "id": "B", "text": "成果物に残しておくと、マージが自動で止められるから" },
+        { "id": "C", "text": "成果物に残すと、テストが自動でやり直されるから" },
+        { "id": "D", "text": "成果物に残さないと、CI が失敗の扱いにならないから" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "GitHub が用意するランナーは、ジョブごとに使い捨てです。詳しい報告が要るのは失敗したときなので、そのときだけ残します。"
+    },
+    {
+      "id": 8,
+      "question": "ワークフローに `permissions: contents: read` だけを書きました。書かなかった `packages` の権限はどうなりますか？",
+      "options": [
+        { "id": "A", "text": "リポジトリの既定の設定に従う" },
+        { "id": "B", "text": "読み書きの両方ができる" },
+        { "id": "C", "text": "権限なしになる" },
+        { "id": "D", "text": "読み取りだけができる" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "`permissions` を書くと、書かなかった権限はなしになります（`metadata` の読み取りは除く）。足りない権限だけを、1 つずつ足します。"
+    },
+    {
+      "id": 9,
+      "question": "フォークからのプルリクエストの CI で、`GITHUB_TOKEN` が読み取りだけになり、シークレットも渡らないのはなぜですか？",
+      "options": [
+        { "id": "A", "text": "知らない人のコードが、強い権限で動くのを防ぐため" },
+        { "id": "B", "text": "フォークのリポジトリでは、CI の料金がかからないため" },
+        { "id": "C", "text": "フォークのコードは、テストを実行できないため" },
+        { "id": "D", "text": "フォークの利用者は、GitHub にログインしていないため" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "プルリクエストのコードは、CI の中で実際に動きます。書き込みの権限やシークレットを渡すと、リポジトリの書き換えや秘密の持ち出しに使われかねません。"
+    },
+    {
+      "id": 10,
+      "question": "公開したあとで、タグ `v2.16.0` を別のコミットに付け替えると、何が困りますか？",
+      "options": [
+        { "id": "A", "text": "使う側の版が、自動で古いものに戻ってしまう" },
+        { "id": "B", "text": "公開されたパッケージが、自動で消えてしまう" },
+        { "id": "C", "text": "タグが指すソースと、公開されたパッケージの中身が食い違う" },
+        { "id": "D", "text": "付け替えたコミットの上に、新しい変更を加えられなくなる" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "パッケージは最初のコミットから作られたままです。「2.16.0 のソース」をタグでたどれなくなるので、直すなら新しい版とタグを作ります。"
+    },
+    {
+      "id": 11,
+      "question": "公開リポジトリの Maven パッケージを、手元の Gradle が GitHub Packages から取れません。考えられる理由はどれですか？",
+      "options": [
+        { "id": "A", "text": "公開リポジトリのパッケージは、CI だけが読めるから" },
+        { "id": "B", "text": "公開のパッケージでも、取得には認証が要るから" },
+        { "id": "C", "text": "Gradle が、GitHub Packages に対応していないから" },
+        { "id": "D", "text": "Maven のパッケージは、GitHub の画面からしか取れないから" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "GitHub Packages の Maven は、公開のパッケージでも認証を求めます。`read:packages` を持つトークンを、リポジトリの外（`~/.gradle/gradle.properties` など）に置いて渡します。"
+    },
+    {
+      "id": 12,
+      "question": "`https://<ユーザー>.github.io/<リポジトリ>/` で公開するサイトのページに、`href=\"/privacy-policy\"` と書きました。どこを指しますか？",
+      "options": [
+        { "id": "A", "text": "`https://github.com/<ユーザー>/<リポジトリ>/privacy-policy`" },
+        { "id": "B", "text": "`https://<ユーザー>.github.io/<リポジトリ>/privacy-policy`" },
+        { "id": "C", "text": "`https://github.com/<ユーザー>/privacy-policy`" },
+        { "id": "D", "text": "`https://<ユーザー>.github.io/privacy-policy`" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "`/` で始まるリンクは、サイトのいちばん上から数えます。プロジェクトのサイトはリポジトリ名の下にあるので、`href=\"privacy-policy\"` のような相対のリンクを使います。"
+    }
+  ]
+}

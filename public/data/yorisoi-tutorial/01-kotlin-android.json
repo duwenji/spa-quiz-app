@@ -1,0 +1,136 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "question": "`val shape: Shape?` のとき、`shape.isArea` と書くとどうなりますか？",
+      "options": [
+        { "id": "A", "text": "null のときだけ `false` になり、そのまま動く" },
+        { "id": "B", "text": "コンパイルは通り、null のときに実行時の例外になる" },
+        { "id": "C", "text": "null の可能性があるため、コンパイルエラーになる" },
+        { "id": "D", "text": "`shape` が自動で `Shape` 型に変換され、そのまま動く" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "null かもしれない値は、そのままでは使えません。`shape?.isArea`（null なら全体が null）や `shape?.isArea == true`（null なら false 扱い）のように書きます。`!!` は確認を黙らせるだけで、null なら実行時に落ちます。"
+    },
+    {
+      "id": 2,
+      "question": "sealed な型を `when` で分けるとき、`else` を書かないほうがよいのはなぜですか？",
+      "options": [
+        { "id": "A", "text": "`else` の枝では、値の中身を取り出せないから" },
+        { "id": "B", "text": "`else` を書くと、`when` の処理が遅くなるから" },
+        { "id": "C", "text": "sealed な型の `when` では、`else` が文法エラーになるから" },
+        { "id": "D", "text": "種類を足したときの書き忘れを、コンパイラが見つけてくれるから" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "sealed や enum なら、コンパイラはすべての種類を知っています。`else` がなければ、値を返す `when` に新しい種類の枝がないとコンパイルエラーになります。`else` があると、書き忘れが静かに `else` に流れます。"
+    },
+    {
+      "id": 3,
+      "question": "`data class` の 2 つのインスタンスを `==` で比べると、何が比べられますか？",
+      "options": [
+        { "id": "A", "text": "主コンストラクタのプロパティの中身" },
+        { "id": "B", "text": "メモリ上の同じインスタンスかどうか" },
+        { "id": "C", "text": "クラスの名前とプロパティの数" },
+        { "id": "D", "text": "`toString()` を上書きしたときの文字列" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "`data class` の `==` は中身で比べるので、別のインスタンスでも中身が同じなら `true` です。同じインスタンスかを比べるには `===` を使います。"
+    },
+    {
+      "id": 4,
+      "question": "`thresholds.with(…)` は、中で `copy` を使って新しい `Thresholds` を返します。戻り値を受け取らずに呼ぶと、元の `thresholds` はどうなりますか？",
+      "options": [
+        { "id": "A", "text": "指定した項目だけが変わる" },
+        { "id": "B", "text": "何も変わらない" },
+        { "id": "C", "text": "すべての項目が既定値に戻る" },
+        { "id": "D", "text": "次に読んだときに変更が反映される" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "`copy` は元の値を書き換えず、一部だけ違う新しいインスタンスを作ります。変更を使うには、戻り値を受け取る必要があります。"
+    },
+    {
+      "id": 5,
+      "question": "Gradle で、依存を `implementation` ではなく `api` で書くべきなのはどんなときですか？",
+      "options": [
+        { "id": "A", "text": "依存先を自分のコードの中だけで使い、使う側には型を見せたくないとき" },
+        { "id": "B", "text": "依存先を、テストのときだけ使うとき" },
+        { "id": "C", "text": "依存先を、実行時には同梱したくないとき" },
+        { "id": "D", "text": "自分の公開する関数の引数や戻り値に、依存先の型が出てくるとき" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "`implementation` だと、使う側から依存先の型が見えず、その型を引数や戻り値に使う関数を呼べません。`api` なら使う側にも見えます。テスト専用は `testImplementation`、同梱しないなら `compileOnly` です。"
+    },
+    {
+      "id": 6,
+      "question": "Android の単体テストで、`testImplementation` に本物の `org.json` を足すのはなぜですか？",
+      "options": [
+        { "id": "A", "text": "パソコンでの単体テストでは、Android の `org.json` が中身のない代役だから" },
+        { "id": "B", "text": "`org.json` がないと、Gradle がテストを見つけられないから" },
+        { "id": "C", "text": "Android の `org.json` は版が古く、日本語を含む文字列を正しく読み取れないから" },
+        { "id": "D", "text": "アプリの本番の動作でも、本物の `org.json` に置き換えたいから" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "パソコンの JVM で流す単体テストでは、Android の API は中身のない代役（stub）です。テストのときだけ本物のライブラリを入れて、JSON の処理を確かめられるようにします。"
+    },
+    {
+      "id": 7,
+      "question": "公開したアプリの `applicationId` を変えると、どうなりますか？",
+      "options": [
+        { "id": "A", "text": "ビルドが失敗し、APK を作れなくなる" },
+        { "id": "B", "text": "端末からは別のアプリに見え、更新ではなく新しいアプリとして入る" },
+        { "id": "C", "text": "端末には更新として入り、保存したデータも自動で引き継がれる" },
+        { "id": "D", "text": "アプリの表示名だけが変わり、更新として入る" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "`applicationId` は、端末と Google Play がアプリを見分ける ID です。変えると別のアプリになり、前のアプリのデータも引き継がれません。"
+    },
+    {
+      "id": 8,
+      "question": "散歩の追跡を、Activity ではなくフォアグラウンドサービスで行うのはなぜですか？",
+      "options": [
+        { "id": "A", "text": "サービスの処理は自動で別のスレッドで動き、画面が固まることがないから" },
+        { "id": "B", "text": "Activity では、位置情報の権限を求められないから" },
+        { "id": "C", "text": "Activity は、画面を閉じたり回転させたりするだけで壊されることがあるから" },
+        { "id": "D", "text": "サービスなら、利用者に知らせずに位置を取り続けられるから" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "画面がなくても続けたい処理は、サービスに持たせます。フォアグラウンドサービスは通知を出し、動いていることを利用者に示します。なお、サービスの処理も既定ではメインスレッドで動きます。"
+    },
+    {
+      "id": 9,
+      "question": "Android 12 の端末で `POST_NOTIFICATIONS` の許可を求めないのはなぜですか？",
+      "options": [
+        { "id": "A", "text": "フォアグラウンドサービスには、通知が要らないから" },
+        { "id": "B", "text": "この権限は Android 13 で加わったもので、12 には存在しないから" },
+        { "id": "C", "text": "Android 12 では、位置情報を許可すると通知の許可も一緒に与えられるから" },
+        { "id": "D", "text": "Android 12 では、アプリから通知を出せないから" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "`POST_NOTIFICATIONS` は Android 13（API 33）で加わりました。Android 12 以前は、許可を求めなくても通知を出せます。"
+    },
+    {
+      "id": 10,
+      "question": "他人が、あなたのアプリと同じ `applicationId` の APK を作り、利用者の端末に「更新」として入れようとしました。どうなりますか？",
+      "options": [
+        { "id": "A", "text": "警告が出るが、利用者が許可すれば上書きされる" },
+        { "id": "B", "text": "`versionCode` が大きければ、更新として入る" },
+        { "id": "C", "text": "別のアプリとして、元のアプリと並んで入る" },
+        { "id": "D", "text": "署名の鍵が違うため、更新は拒まれる" }
+      ],
+      "correctAnswer": "D",
+      "explanation": "端末は、新しい APK が前の版と同じ鍵で署名されているかを確かめます。同じ理由で、デバッグ版とリリース版も互いに上書きできません。"
+    },
+    {
+      "id": 11,
+      "question": "署名の鍵のパスワードを書く `keystore.properties` は Git に入れず、`keystore.properties.example` だけを入れます。その目的は何ですか？",
+      "options": [
+        { "id": "A", "text": "Git の履歴に、鍵の変更の記録を残す" },
+        { "id": "B", "text": "CI が、見本から本物のパスワードを復元できるようにする" },
+        { "id": "C", "text": "秘密は入れずに、どんな項目を書けばよいかだけを共有する" },
+        { "id": "D", "text": "本物のファイルがないときに、見本の鍵で署名できるようにする" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "本物の鍵とパスワードは、一度でも Git の履歴に入ると消しても残ります。項目だけの見本を入れておけば、各自の手元で本物のファイルを作れます。"
+    }
+  ]
+}
